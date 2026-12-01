@@ -118,7 +118,8 @@ const translations = {
       ["Autonomous Terrain Robot", "Four-wheel autonomous robot using ESP32, DC motor control, QTR sensor navigation, obstacle handling, embedded programming and real-time movement control."],
       ["3-Floor Elevator Automation", "Automation of a laboratory 3-floor elevator model with cabin and floor calls, position sensors, LED status indicators, startup and reset sequences, emergency stop alerts, initialization logic, automatic request handling with upward priority, 60-second waiting mode and secure manual movement controls."],
       ["Power Inverter Design", "Designed an inverter in Altium Designer, developing the circuit schematic and translating it into a PCB layout as an introduction to power electronics and hardware design."],
-      ["AI-Based Predictive Maintenance", "Developed a machine-learning approach using XGBoost to analyze operational data, identify abnormal conditions and support early intervention to reduce downtime and operational losses."]
+      ["AI-Based Predictive Maintenance", "Developed a machine-learning approach using XGBoost to analyze operational data, identify abnormal conditions and support early intervention to reduce downtime and operational losses."],
+      ["Machine Vision Quality Inspection", "Automated inspection of metal parts with Cognex In-Sight Explorer EasyBuilder. PatMax locates shifted or rotated parts; brightness checks verify both holes, surface inspection detects defects, and width measurement enforces a 405-415 px tolerance. A combined PASS/FAIL result makes each defect traceable."]
     ],
     education: [
       ["Engineering Degree<br>in Electrical Engineering", "Polytech Monastir", "Automation · Industrial Computing · Embedded Systems · Control"],
@@ -201,7 +202,8 @@ const translations = {
       ["Robot autonome tout-terrain", "Robot autonome quatre roues avec ESP32, commande moteurs DC, navigation par capteurs QTR, gestion d'obstacles, programmation embarquee et controle temps reel du mouvement."],
       ["Automatisation d'un ascenseur a 3 etages", "Automatisation d'une maquette d'ascenseur a 3 etages avec appels cabine et paliers, capteurs de position, voyants LED, sequences de demarrage et reset, arret d'urgence avec alertes, cycle d'initialisation, gestion automatique des demandes avec priorite a la montee, attente de 60 secondes et commandes manuelles securisees."],
       ["Conception onduleur", "Conception du schema et du circuit imprime d'un onduleur avec Altium Designer, en introduction a l'electronique de puissance."],
-      ["Maintenance predictive par IA", "Approche par apprentissage automatique avec XGBoost pour detecter les anomalies et soutenir les interventions precoces afin de reduire les arrets."]
+      ["Maintenance predictive par IA", "Approche par apprentissage automatique avec XGBoost pour detecter les anomalies et soutenir les interventions precoces afin de reduire les arrets."],
+      ["Inspection qualite par vision industrielle", "Inspection automatisee de pieces metalliques avec Cognex In-Sight Explorer EasyBuilder. PatMax localise les pieces decalees ou tournees ; les outils de luminosite verifient les deux trous, l'inspection de surface detecte les defauts et la mesure controle une largeur de 405 a 415 px. Une decision PASS/FAIL combinee rend chaque defaut identifiable."]
     ],
     education: [
       ["Cycle ingénieur<br>en génie électrique", "Polytech Monastir", "Automatisme · Informatique industrielle · Systèmes embarqués · Contrôle"],
@@ -331,17 +333,6 @@ const applyTheme = (theme) => {
 // donc YouTube refuse tout lecteur intégré (erreur 153).
 // Dans ce cas, le clic sur une vidéo l'ouvre directement sur YouTube.
 // En ligne (http/https), lite-youtube fonctionne normalement.
-if (window.location.protocol === "file:") {
-  document.addEventListener("click", (event) => {
-    const video = event.target.closest("lite-youtube");
-    if (!video) return;
-    // Phase de capture : on passe avant lite-youtube, qui ne crée donc pas l'iframe
-    event.preventDefault();
-    event.stopPropagation();
-    window.open(`https://www.youtube.com/watch?v=${video.getAttribute("videoid")}`, "_blank", "noopener");
-  }, true);
-}
-
 const savedLang = localStorage.getItem("portfolio-lang") || "en";
 const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
 applyLanguage(savedLang);
