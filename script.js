@@ -62,7 +62,8 @@ const translations = {
     nav: ["About", "Projects", "Skills", "Experience", "Education", "Contact"],
     headerCta: "Download CV",
     videoPlay: "Play video",
-    videoLoadAndPlay: "Load and play video",
+    videoHttpRequired: "YouTube needs HTTP/HTTPS. Run ouvrir_portfolio.bat instead of opening index.html directly.",
+    videoNote: "Project demonstrations play here using YouTube and require an internet connection.",
     eyebrow: '<span class="status-dot"></span> Electrical Engineering Student | Automation, Embedded Systems & Robotics',
     heroTitle: "Iskander Dhieb",
     heroRole: "Electrical Engineering | Automation | Mechatronics",
@@ -146,7 +147,8 @@ const translations = {
     nav: ["À propos", "Projets", "Compétences", "Expérience", "Formation", "Contact"],
     headerCta: "Télécharger CV",
     videoPlay: "Lire la vidéo",
-    videoLoadAndPlay: "Charger et lire la vidéo",
+    videoHttpRequired: "YouTube necessite HTTP/HTTPS. Lancez ouvrir_portfolio.bat au lieu d ouvrir index.html directement.",
+    videoNote: "Les videos de demonstration se lisent ici via YouTube et necessitent une connexion Internet.",
     eyebrow: '<span class="status-dot"></span> Étudiant en génie électrique | Automatisme, systèmes embarqués & robotique',
     heroTitle: "Iskander Dhieb",
     heroRole: "Génie électrique | Automatisme | Mécatronique",
@@ -236,15 +238,21 @@ const applyLanguage = (lang) => {
   document.documentElement.lang = lang;
   document.title = copy.title;
   langButton.textContent = copy.langButton;
-  // Bouton play des vidéos lite-youtube : libellé accessible traduit
-  document.querySelectorAll("lite-youtube").forEach((video) => {
-    const button = video.querySelector(".lty-playbtn");
-    if (button) button.setAttribute("aria-label", copy.videoLoadAndPlay);
+  document.querySelectorAll(".youtube-lazy").forEach((container) => {
+    const button = container.querySelector(".video-launch");
+    const error = container.querySelector(".video-error");
+    if (button) {
+      const title = container.dataset.videoTitle || "";
+      button.querySelector(".video-launch-label").textContent = copy.videoPlay;
+      button.setAttribute("aria-label", `${copy.videoPlay}: ${title}`);
+    }
+    if (error && !error.hidden) error.textContent = copy.videoHttpRequired;
   });
   navLinks.forEach((link, index) => {
     if (copy.nav[index]) link.textContent = copy.nav[index];
   });
   setContent(".header-cta", copy.headerCta);
+  setContent(".video-provider-note", copy.videoNote, "textContent");
   setContent(".eyebrow", copy.eyebrow);
   setContent("h1", copy.heroTitle);
   setContent(".hero-role", copy.heroRole, "textContent");
@@ -283,10 +291,11 @@ const applyLanguage = (lang) => {
   });
   setContent(".project-status", copy.projectStatus, "textContent");
   document.querySelectorAll(".project-card").forEach((card, index) => {
+    const copyIndex = Number(card.dataset.copyIndex ?? index);
     const title = card.querySelector("h3");
     const description = card.querySelector(".project-copy > p:last-child, :scope > p:last-child");
-    if (copy.projects[index]?.[0] && title) title.textContent = copy.projects[index][0];
-    if (copy.projects[index]?.[1] && description) description.textContent = copy.projects[index][1];
+    if (copy.projects[copyIndex]?.[0] && title) title.textContent = copy.projects[copyIndex][0];
+    if (copy.projects[copyIndex]?.[1] && description) description.textContent = copy.projects[copyIndex][1];
   });
   document.querySelectorAll(".education-card").forEach((card, index) => {
     const title = card.querySelector("h3");
@@ -329,10 +338,45 @@ const applyTheme = (theme) => {
   localStorage.setItem("portfolio-theme", theme);
 };
 
-// Page ouverte en local (file://) : le navigateur n'envoie pas de Referer,
-// donc YouTube refuse tout lecteur intégré (erreur 153).
-// Dans ce cas, le clic sur une vidéo l'ouvre directement sur YouTube.
-// En ligne (http/https), lite-youtube fonctionne normalement.
+document.querySelectorAll(".youtube-lazy .video-launch").forEach((button) => {
+  button.addEventListener("click", () => {
+    const container = button.closest(".youtube-lazy");
+    const error = container.querySelector(".video-error");
+    const protocol = window.location.protocol;
+
+    if (protocol !== "http:" && protocol !== "https:") {
+      error.hidden = false;
+      error.textContent = translations[document.documentElement.lang].videoHttpRequired;
+      return;
+    }
+
+    document.querySelectorAll(".youtube-lazy.is-loaded").forEach((activePlayer) => {
+      activePlayer.querySelector("iframe")?.remove();
+      activePlayer.classList.remove("is-loaded");
+    });
+
+    const videoId = container.dataset.videoId;
+    const playerUrl = new URL(`https://www.youtube-nocookie.com/embed/${videoId}`);
+    playerUrl.search = new URLSearchParams({
+      playsinline: "1",
+      rel: "0",
+      enablejsapi: "1",
+      origin: window.location.origin,
+    }).toString();
+
+    const player = document.createElement("iframe");
+    player.className = "youtube-embed";
+    player.src = playerUrl.toString();
+    player.title = container.dataset.videoTitle;
+    player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    player.allowFullscreen = true;
+    player.setAttribute("loading", "eager");
+    error.hidden = true;
+    container.append(player);
+    container.classList.add("is-loaded");
+  });
+});
 const savedLang = localStorage.getItem("portfolio-lang") || "en";
 const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
 applyLanguage(savedLang);

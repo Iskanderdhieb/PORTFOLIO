@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Iskander Dhieb — Electrical engineering student specializing in automation, embedded systems and robotics.">
+  <link rel="icon" href="data:,">
   <title>Iskander Dhieb | Electrical Engineering</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lite-youtube-embed@0.3.4/src/lite-yt-embed.css">
   <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/lite-youtube-embed@0.3.4/src/lite-yt-embed.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body data-theme="dark">
@@ -293,7 +292,11 @@
             <p class="company">MAKIA Monastir &middot; Monastir, Tunisia</p>
             <div class="visit-media">
               <div class="video-container" style="--video-ratio: 9 / 16">
-                <lite-youtube videoid="Uw-d8X-Vkl8" playlabel="Visite automobile chez MAKIA Monastir" params="rel=0"></lite-youtube>
+                <div class="youtube-lazy" data-video-id="Uw-d8X-Vkl8" data-video-title="Visite automobile chez MAKIA Monastir">
+                  <img class="youtube-poster" src="images/posters/kia.webp" alt="" loading="lazy" decoding="async">
+                  <button class="video-launch" type="button" aria-label="Play video: Visite automobile chez MAKIA Monastir"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                  <p class="video-error" role="status" hidden></p>
+                </div>
               </div>
             </div>
             <p class="visit-description">Automotive diagnostics visit exploring gasoline injection, electronic engine management, hybrid powertrains and electric vehicles.</p>
@@ -308,11 +311,32 @@
         <h2>Built to solve<br><span class="accent">real problems.</span></h2>
       </div>
       <div class="project-grid">
-        <article class="project-card project-featured reveal">
+        <article class="project-card project-featured reveal" data-copy-index="15" data-delay="160">
           <div class="project-number">01</div>
+          <div class="project-visual">
+            <div class="video-container" style="--video-ratio: 16 / 9">
+              <div class="youtube-lazy" data-video-id="jMSM7Ht41jA" data-video-title="Machine vision quality inspection">
+                <img class="youtube-poster" src="images/posters/machine-vision.jpg" alt="" loading="lazy" decoding="async">
+                <button class="video-launch" type="button" aria-label="Play video: Machine vision quality inspection"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                <p class="video-error" role="status" hidden></p>
+              </div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <div class="project-tags"><span>Cognex In-Sight</span><span>PatMax</span><span>Machine Vision</span></div>
+            <h3>Machine Vision Quality Inspection</h3>
+            <p>Automated inspection of metal parts with Cognex In-Sight Explorer EasyBuilder. PatMax locates shifted or rotated parts; brightness checks verify both holes, surface inspection detects defects, and width measurement enforces a 405-415 px tolerance. A combined PASS/FAIL result makes each defect traceable.</p>
+          </div>
+        </article>
+        <article class="project-card reveal" data-copy-index="0">
+          <div class="project-number">02</div>
           <div class="project-visual boiler-visual">
             <div class="video-container" style="--video-ratio: 16 / 9">
-              <lite-youtube videoid="wenP95mKAHo" playlabel="Auxiliary Boiler Automation" params="rel=0"></lite-youtube>
+              <div class="youtube-lazy" data-video-id="wenP95mKAHo" data-video-title="Auxiliary Boiler Automation">
+                  <img class="youtube-poster" src="images/posters/chaudiere-auxiliaire.webp" alt="" loading="lazy" decoding="async">
+                  <button class="video-launch" type="button" aria-label="Play video: Auxiliary Boiler Automation"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                  <p class="video-error" role="status" hidden></p>
+                </div>
             </div>
           </div>
           <div class="project-copy">
@@ -322,77 +346,120 @@
             <p>SCADA simulation of an auxiliary steam boiler using TIA Portal PLC logic, LabVIEW supervision, OPC communication, PID-controlled solenoid valve regulation, steam valve and fan control, real-time temperature/pressure monitoring and safety alarms.</p>
           </div>
         </article>
-
-        <article class="project-card reveal" data-delay="80">
-          <div class="project-number">02</div>
+        <article class="project-card reveal" data-copy-index="1" data-delay="80">
+          <div class="project-number">03</div>
           <div class="video-container" style="--video-ratio: 16 / 9">
-            <lite-youtube videoid="JY-lx74Ad28" playlabel="Automated Storage and Retrieval" params="rel=0"></lite-youtube>
+            <div class="youtube-lazy" data-video-id="JY-lx74Ad28" data-video-title="Automated Storage and Retrieval">
+                  <img class="youtube-poster" src="images/posters/asrs-demo.webp" alt="" loading="lazy" decoding="async">
+                  <button class="video-launch" type="button" aria-label="Play video: Automated Storage and Retrieval"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                  <p class="video-error" role="status" hidden></p>
+                </div>
           </div>
           <div class="project-tags"><span>TIA Portal</span><span>Encoder</span><span>AS/RS</span></div>
           <h3>Automated Storage & Retrieval</h3>
           <p>PLC programming of a Festo AS/RS station with five shelves, servo-controlled X/Z axes, incremental encoders, pneumatic Y-axis gripping, initialization cycle, AUTO production mode, reset/start/stop logic and emergency-stop safety.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="160">
-          <div class="project-number">03</div>
-          <div class="mini-icon">IoT</div>
-          <div class="project-tags"><span>ESP32</span><span>MAX30102</span><span>IoT</span></div>
-          <h3>Cardiac Monitoring System</h3>
-          <p>Embedded health-monitoring prototype using ESP32, MAX30102, SpO2 and heart-rate acquisition, threshold detection, actuator control and real-time biomedical data display.</p>
-        </article>
-
-        <article class="project-card reveal" data-delay="80">
+        <article class="project-card reveal" data-copy-index="3" data-delay="80">
           <div class="project-number">04</div>
           <div class="video-container" style="--video-ratio: 16 / 9">
-            <lite-youtube videoid="ZWMTlY68aec" playlabel="Concrete batching plant" params="rel=0"></lite-youtube>
+            <div class="youtube-lazy" data-video-id="ZWMTlY68aec" data-video-title="Concrete batching plant">
+                  <img class="youtube-poster" src="images/posters/centrale-beton.webp" alt="" loading="lazy" decoding="async">
+                  <button class="video-launch" type="button" aria-label="Play video: Concrete batching plant"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                  <p class="video-error" role="status" hidden></p>
+                </div>
           </div>
           <div class="project-tags"><span>PLC</span><span>Dosing</span><span>Process</span></div>
           <h3>Concrete Batching Plant</h3>
           <p>Automation and supervision of a concrete batching plant using TIA Portal PLC programming, HMI monitoring, dosing and mixing cycles, level indicators, alarms, and manual/automatic operating modes.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="160">
+        <article class="project-card reveal" data-copy-index="4" data-delay="160">
           <div class="project-number">05</div>
           <div class="video-container" style="--video-ratio: 16 / 9">
-            <lite-youtube videoid="6482jzPaJjU" playlabel="Mastercam CNC machining" params="rel=0"></lite-youtube>
+            <div class="youtube-lazy" data-video-id="6482jzPaJjU" data-video-title="Mastercam CNC machining">
+                  <img class="youtube-poster" src="images/posters/mastercam.webp" alt="" loading="lazy" decoding="async">
+                  <button class="video-launch" type="button" aria-label="Play video: Mastercam CNC machining"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                  <p class="video-error" role="status" hidden></p>
+                </div>
           </div>
           <div class="project-tags"><span>Mastercam</span><span>CNC</span><span>CAM</span></div>
           <h3>Mastercam CNC Machining</h3>
           <p>End-to-end CAD/CAM workflow from SolidWorks part design and STEP export to Mastercam toolpath preparation, contour milling, roughing, pocketing operations, CNC simulation and final G-code generation.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="80">
+        <article class="project-card reveal" data-copy-index="5" data-delay="80">
           <div class="project-number">06</div>
           <div class="video-container" style="--video-ratio: 1918 / 858">
-            <lite-youtube videoid="ONTqBaurHbA" playlabel="Class D audio amplifier PCB" params="rel=0"></lite-youtube>
+            <div class="youtube-lazy" data-video-id="ONTqBaurHbA" data-video-title="Class D audio amplifier PCB">
+                  <img class="youtube-poster" src="images/posters/CC.webp" alt="" loading="lazy" decoding="async">
+                  <button class="video-launch" type="button" aria-label="Play video: Class D audio amplifier PCB"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                  <p class="video-error" role="status" hidden></p>
+                </div>
           </div>
           <div class="project-tags"><span>Altium Designer</span><span>PCB Design</span><span>Power Electronics</span></div>
           <h3>Class D Audio Amplifier PCB</h3>
           <p>Designed and tested a Class D audio amplifier PCB with analog signal conditioning, PWM comparator stage, MOSFET driver, output filtering, noise control and high-efficiency switching.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="80">
+        <article class="project-card reveal" data-copy-index="6" data-delay="80">
           <div class="project-number">07</div>
           <div class="video-container" style="--video-ratio: 16 / 9">
-            <lite-youtube videoid="mXweHPZawWA" playlabel="Conveyor automation" params="rel=0"></lite-youtube>
+            <div class="youtube-lazy" data-video-id="mXweHPZawWA" data-video-title="Conveyor automation">
+                  <img class="youtube-poster" src="images/posters/convoyeur.webp" alt="" loading="lazy" decoding="async">
+                  <button class="video-launch" type="button" aria-label="Play video: Conveyor automation"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                  <p class="video-error" role="status" hidden></p>
+                </div>
           </div>
           <div class="project-tags"><span>Conveyor</span><span>Motor Control</span><span>Automation</span></div>
           <h3>Conveyor Automation</h3>
           <p>PLC and HMI integration for a conveyor system using Siemens TIA Portal, with real-time monitoring, control interface design, operational sequence testing, troubleshooting, and factory automation logic.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="160">
+        <article class="project-card reveal" data-copy-index="7" data-delay="160">
           <div class="project-number">08</div>
           <div class="video-container" style="--video-ratio: 1918 / 858">
-            <lite-youtube videoid="zCwIMg7NGKQ" playlabel="Intelligent warehouse automation" params="rel=0"></lite-youtube>
+            <div class="youtube-lazy" data-video-id="zCwIMg7NGKQ" data-video-title="Intelligent warehouse automation">
+                  <img class="youtube-poster" src="images/posters/WAREHOUSE.webp" alt="" loading="lazy" decoding="async">
+                  <button class="video-launch" type="button" aria-label="Play video: Intelligent warehouse automation"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                  <p class="video-error" role="status" hidden></p>
+                </div>
           </div>
           <div class="project-tags"><span>Siemens S7-1214</span><span>Factory I/O</span><span>OPC UA</span></div>
           <h3>Intelligent Warehouse Automation</h3>
           <p>Intelligent warehouse automation using Siemens S7-1214 PLC, OB/FC blocks, Grafcet logic, Factory I/O 3D simulation, LabVIEW SCADA, NetToPLCSim and OPC UA for real-time supervision.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="160">
+        <article class="project-card reveal" data-copy-index="9" data-delay="80">
           <div class="project-number">09</div>
+          <div class="video-container" style="--video-ratio: 848 / 600">
+            <div class="youtube-lazy" data-video-id="DtOn5-d-g8g" data-video-title="Pumping station automation">
+                  <img class="youtube-poster" src="images/posters/pompage.webp" alt="" loading="lazy" decoding="async">
+                  <button class="video-launch" type="button" aria-label="Play video: Pumping station automation"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                  <p class="video-error" role="status" hidden></p>
+                </div>
+          </div>
+          <div class="mini-icon">PLC</div>
+          <div class="project-tags"><span>Siemens S7-1200</span><span>KTP700 HMI</span><span>SCL</span></div>
+          <h3>Pumping Station Automation</h3>
+          <p>Final year realization in SCL language for the automation and supervision of a pumping station with Siemens S7-1200 CPU 1212C, KTP700 HMI, TIA Portal V16, three-pump alternation, reservoir level control, alarms and E-Stop safety.</p>
+        </article>
+        <article class="project-card reveal" data-copy-index="12" data-delay="80">
+          <div class="project-number">10</div>
+          <div class="video-container" style="--video-ratio: 1344 / 692">
+            <div class="youtube-lazy" data-video-id="kKltLpJ3524" data-video-title="3-floor elevator automation">
+                  <img class="youtube-poster" src="images/posters/assensseur.webp" alt="" loading="lazy" decoding="async">
+                  <button class="video-launch" type="button" aria-label="Play video: 3-floor elevator automation"><span aria-hidden="true">&#9654;</span><span class="video-launch-label">Play video</span></button>
+                  <p class="video-error" role="status" hidden></p>
+                </div>
+          </div>
+          <div class="project-tags"><span>PLC</span><span>Elevator Control</span><span>Safety Logic</span></div>
+          <h3>3-Floor Elevator Automation</h3>
+          <p>Automation of a laboratory 3-floor elevator model with cabin and floor calls, position sensors, LED status indicators, startup and reset sequences, emergency stop alerts, initialization logic, automatic request handling with upward priority, 60-second waiting mode and secure manual movement controls.</p>
+        </article>
+        <article class="project-card reveal" data-copy-index="2" data-delay="160">
+          <div class="project-number">11</div>
+          <div class="mini-icon">IoT</div>
+          <div class="project-tags"><span>ESP32</span><span>MAX30102</span><span>IoT</span></div>
+          <h3>Cardiac Monitoring System</h3>
+          <p>Embedded health-monitoring prototype using ESP32, MAX30102, SpO2 and heart-rate acquisition, threshold detection, actuator control and real-time biomedical data display.</p>
+        </article>
+        <article class="project-card reveal" data-copy-index="8" data-delay="160">
+          <div class="project-number">12</div>
           <a class="pdf-carousel" href="SERVO.pdf" target="_blank" rel="noreferrer" data-pdf="SERVO.pdf" data-pages="19" data-interval="3500" aria-label="Open Servo Motor Control PDF">
             <iframe src="SERVO.pdf#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Servo motor project PDF preview"></iframe>
             <span>Page <b>1</b> / 19</span>
@@ -401,70 +468,36 @@
           <h3>Servo Motor Control</h3>
           <p>ESP32-based servo control using an HC-SR04 ultrasonic sensor, distance threshold logic, 0-90 degree positioning, local Wi-Fi interface, real-time distance display and reading logs.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="80">
-          <div class="project-number">10</div>
-          <div class="video-container" style="--video-ratio: 848 / 600">
-            <lite-youtube videoid="DtOn5-d-g8g" playlabel="Pumping station automation" params="rel=0"></lite-youtube>
-          </div>
-          <div class="mini-icon">PLC</div>
-          <div class="project-tags"><span>Siemens S7-1200</span><span>KTP700 HMI</span><span>SCL</span></div>
-          <h3>Pumping Station Automation</h3>
-          <p>Final year realization in SCL language for the automation and supervision of a pumping station with Siemens S7-1200 CPU 1212C, KTP700 HMI, TIA Portal V16, three-pump alternation, reservoir level control, alarms and E-Stop safety.</p>
-        </article>
-
-        <article class="project-card reveal" data-delay="80">
-          <div class="project-number">11</div>
+        <article class="project-card reveal" data-copy-index="10" data-delay="80">
+          <div class="project-number">13</div>
           <div class="mini-icon">IoT</div>
           <div class="project-tags"><span>Python</span><span>Sensors</span><span>IoT</span></div>
           <h3>Smart Home Control</h3>
           <p>Smart home monitoring with temperature and humidity sensors, automated heating, humidification, ventilation control, data processing and intelligent comfort management.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="160">
-          <div class="project-number">12</div>
+        <article class="project-card reveal" data-copy-index="11" data-delay="160">
+          <div class="project-number">14</div>
           <div class="robot-icon" aria-hidden="true"><i></i><i></i></div>
           <div class="project-tags"><span>ESP32</span><span>Robotics</span><span>QTR Sensors</span></div>
           <h3>Autonomous Terrain Robot</h3>
           <p>Four-wheel autonomous robot using ESP32, DC motor control, QTR sensor navigation, obstacle handling, embedded programming and real-time movement control.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="80">
-          <div class="project-number">13</div>
-          <div class="video-container" style="--video-ratio: 1344 / 692">
-            <lite-youtube videoid="kKltLpJ3524" playlabel="3-floor elevator automation" params="rel=0"></lite-youtube>
-          </div>
-          <div class="project-tags"><span>PLC</span><span>Elevator Control</span><span>Safety Logic</span></div>
-          <h3>3-Floor Elevator Automation</h3>
-          <p>Automation of a laboratory 3-floor elevator model with cabin and floor calls, position sensors, LED status indicators, startup and reset sequences, emergency stop alerts, initialization logic, automatic request handling with upward priority, 60-second waiting mode and secure manual movement controls.</p>
-        </article>
-
-        <article class="project-card reveal" data-delay="160">
-          <div class="project-number">14</div>
+        <article class="project-card reveal" data-copy-index="13" data-delay="160">
+          <div class="project-number">15</div>
           <div class="mini-icon">PCB</div>
           <div class="project-tags"><span>Altium Designer</span><span>Inverter</span><span>Power Electronics</span></div>
           <h3>Power Inverter Design</h3>
           <p>Designed an inverter in Altium Designer, developing the circuit schematic and translating it into a PCB layout as an introduction to power electronics and hardware design.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="80">
-          <div class="project-number">15</div>
+        <article class="project-card reveal" data-copy-index="14" data-delay="80">
+          <div class="project-number">16</div>
           <div class="mini-icon">ML</div>
           <div class="project-tags"><span>Python</span><span>XGBoost</span><span>Anomaly Detection</span></div>
           <h3>AI-Based Predictive Maintenance</h3>
           <p>Developed a machine-learning approach using XGBoost to analyze operational data, identify abnormal conditions and support early intervention to reduce downtime and operational losses.</p>
         </article>
-
-        <article class="project-card reveal" data-delay="160">
-          <div class="project-number">16</div>
-          <div class="video-container" style="--video-ratio: 16 / 9">
-            <lite-youtube videoid="jMSM7Ht41jA" playlabel="Machine vision quality inspection" params="rel=0"></lite-youtube>
-          </div>
-          <div class="project-tags"><span>Cognex In-Sight</span><span>PatMax</span><span>Machine Vision</span></div>
-          <h3>Machine Vision Quality Inspection</h3>
-          <p>Automated inspection of metal parts with Cognex In-Sight Explorer EasyBuilder. PatMax locates shifted or rotated parts; brightness checks verify both holes, surface inspection detects defects, and width measurement enforces a 405-415 px tolerance. A combined PASS/FAIL result makes each defect traceable.</p>
-        </article>
       </div>
+      <p class="video-provider-note">Project demonstrations play here using YouTube and require an internet connection.</p>
       <div class="project-note reveal">
         <span>Want the technical details?</span>
         <a href="mailto:skander.dhieb1@gmail.com?subject=Technical project discussion">Ask me about a project</a>
@@ -485,7 +518,7 @@
         </article>
         <article class="education-card reveal" data-delay="100">
           <span class="edu-year">2020 — 2023</span>
-          <h3>Bachelor’s Degree<br>in Electrical Engineering</h3>
+          <h3>Bachelorâ€™s Degree<br>in Electrical Engineering</h3>
           <p>ISET Mahdia</p>
           <small>Automation & Industrial Computing</small>
         </article>
